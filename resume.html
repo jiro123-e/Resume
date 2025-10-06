@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Jiro S. Alciera</title>
+    <style>
+        /* ====== GENERAL STYLES ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #EAF4FF, #F7FBFF); /* soft gradient pastel blue */
+            color: #333;
+        }
+
+        h2, h3, h4 {
+            color: #003366;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ====== PROFILE SECTION ====== */
+        .profile-section {
+            display: flex;
+            gap: 30px;
+            padding: 30px;
+            max-width: 900px;
+            margin: 40px auto 20px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            border: 1px solid #D6E8FF;
+        }
+
+        .profile-image {
+            flex: 0 0 200px;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #A7C7E7;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h2 {
+            color: #004C99;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            margin: 12px 0;
+            font-size: 1.05em;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #007BFF;
+            display: inline-block;
+            width: 100px;
+        }
+
+        .description {
+            margin-top: 20px;
+            background: #EAF4FF;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: #444;
+            font-size: 0.95em;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* ====== NAVIGATION BAR ====== */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: #A7C7E7;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            margin: 5px;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #003366;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: #D8E9FF;
+            transform: translateY(-2px);
+        }
+
+        .nav-menu a.active {
+            background: #007BFF;
+            color: #fff;
+        }
+
+        /* ====== CONTENT SECTIONS ====== */
+        .content-section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            color: #004C99;
+            border-left: 5px solid #A7C7E7;
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        .resume-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            border-left: 5px solid #A7C7E7;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .resume-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .resume-item h3 {
+            margin-bottom: 8px;
+            color: #004C99;
+        }
+
+        .resume-item p {
+            margin: 5px 0;
+            color: #444;
+            font-size: 0.95em;
+        }
+
+        /* ====== SKILLS SECTION ====== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #FFFFFF;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #A7C7E7;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-3px);
+            background: #F0F7FF;
+        }
+
+        .skill-category h4 {
+            color: #004C99;
+            margin-bottom: 10px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-category li {
+            padding: 5px 0;
+            color: #555;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-image {
+                align-self: center;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+
+            .nav-menu a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="profile-section">
+        <div class="profile-image">
+            <img src="ID PIC.jpg" alt="Jiro Alciera">
+
+        </div>
+
+        <div class="profile-info">
+            <h2>Jiro Sendon Alciera</h2>
+
+            <div class="info-item">
+                <span class="info-label">Age:</span>
+                <span>21</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Address:</span>
+                <span>Fabrica, Bulan, Sorsogon City, Philippines</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Course:</span>
+                <span>Bachelor of Science in Information System</span>
+            </div>
+
+            <div class="description">
+                <strong>Description:</strong><br>
+                Enthusiastic Information System student who is eager to learn and develop skills in technology and business systems. Passionate about understanding how technology can solve real-world problems and improve efficiency. Excited to gain more knowledge and experience as I continue to grow in the field of information systems.
+            </div>
+        </div>
+    </section>
+
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume.html" class="active">Resume</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <h2>Education</h2>
+        <div class="resume-item">
+            <h3>College</h3>
+            <p><strong>Sorsogon State University - Bulan Campus</strong> | 2022 - 2026</p>
+            <p>Currently pursuing a degree in Information Systems with a focus on data management, business processes, and emerging technologies.</p>
+
+            <h3>High School</h3>
+            <p><strong>Bulan National High School</strong> | 2016 - 2022</p>
+            <p><strong>Senior High School</strong> | 2020 - 2022</p>
+            <p>Graduated with High Honors in Humanities and Social Sciences, with a strong interest in understanding people, culture, and society.</p>
+
+            <p><strong>Junior High School</strong> | 2016 - 2020</p>  
+            <p>Graduated from junior high as part of the top section, recognized for strong academic performance and active participation in school activities.</p>
+
+            <h3>Elementary</h3>
+            <p><strong>Fabrica Elementary School</strong> | 2012 - 2016</p>
+            <p>Consistently achieved honors from Grade 2 to Grade 5 and graduated with honors, demonstrating dedication, hard work, and academic excellence.</p>
+
+            <p><strong>Alnay Elementary School</strong> | 2011 - 2012</p>
+            <p>Honor student in Grade 1 at Alnay Elementary School in Albay, showing early commitment to learning and academic achievement.</p>
+
+            <h3>Daycare</h3>
+            <p><strong>Alnay Elementary School</strong> | 2010 - 2011</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Programming Languages</h4>
+                <ul>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                    <li>Java</li>
+                    <li>HTML/CSS</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h4>Technologies</h4>
+                <ul>
+                    <li>React</li>
+                    <li>Node.js</li>
+                    <li>Git</li>
+                    <li>SQL</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2>Experience</h2>
+        <div class="resume-item">
+            <h3>KAAGAPAY NSTP OFFICER (2022 - 2024)</h3>
+            <p>Served as an NSTP Officer, demonstrating leadership, responsibility, and commitment to community service and teamwork.</p>
+
+            <h3>System Analyst (2024 - Present)</h3>
+            <p>Currently serving as the System Analyst of the group in the Capstone Project, responsible for analyzing system requirements, designing solutions, and ensuring the system meets project objectives.</p>
+
+            <h3>Basic Web Development: HTML & CSS</h3>
+            <p>Built personal portfolio website and implemented responsive layouts and accessible design structures.</p>
+
+            <h3>Database Management</h3>
+            <p>Experienced in ERD design and basic SQL query development for relational databases; familiar with normalization and schema planning.</p>
+
+            <h3>Documentation & Research</h3>
+            <p>Prepared technical reports, user manuals, and project documentation; conducted research to support design decisions and technology choices.</p>
+        </div>
+    </section>
+</body>
+</html>
